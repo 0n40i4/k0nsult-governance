@@ -2,10 +2,10 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "$profile": "cyclonedx-lite (podzbior: bez services/vulnerabilities/compositions)",
-  "serialNumber": "urn:uuid:e2a1374f-693c-48af-93c2-12549cb64e44",
+  "serialNumber": "urn:uuid:4e99e43b-2d18-416a-b10d-c9d040afd10d",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-21T16:39:01.062Z",
+    "timestamp": "2026-08-02T18:37:29.029Z",
     "tools": [
       {
         "vendor": "K0NSULT",
@@ -45,7 +45,7 @@
       },
       {
         "name": "k0nsult:stats",
-        "value": "{\"total\":14,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":14,\"node_libraries\":0}"
+        "value": "{\"total\":15,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":15,\"node_libraries\":0}"
       }
     ]
   },
@@ -135,6 +135,38 @@
         {
           "name": "k0nsult:bytes",
           "value": "2732"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:CLAIMS.md",
+      "name": "CLAIMS.md",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e89b17604e27b66c31ede3b0430251fcd9b9dd0e254d58595a3d870930aa3054"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": "CLAIMS.md"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "2709"
         },
         {
           "name": "k0nsult:eol",
