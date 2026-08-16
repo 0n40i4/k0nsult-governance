@@ -1,0 +1,55 @@
+#!/bin/sh
+# .githooks/pre-commit — regenerate + verify sbom.json before every commit.
+#
+# WHY THIS EXISTS
+# CI's `verify` job (.github/workflows/verify.yml) recomputes sbom.json from
+# the tree and fails the build if a single hash disagrees ("SBOM must be
+# re-derivable"). That has broken CI repeatedly ecosystem-wide: a file gets
+# edited, sbom.json does not, and the drift is only caught after push. This
+# hook closes the loop locally, before the commit exists, instead of after
+# CI runs on GitHub.
+#
+# WHERE THE GENERATOR LIVES
+# sbom.mjs is NOT in this repo — it lives in the sibling repo k0nsult-tools
+# and CI checks it out alongside this one (see verify.yml step "Checkout
+# K0NSULT tooling (SBOM generator)"). This hook mirrors that layout: it
+# expects k0nsult-tools cloned next to this repo, i.e.
+#   <parent-dir>/k0nsult-governance   (this repo)
+#   <parent-dir>/k0nsult-tools        (generator)
+# If that sibling clone isn't present, the hook WARNS and lets the commit
+# through unmodified — it never blocks a commit on a tool it cannot find,
+# only on a tool it CAN run and that disagrees with the working tree.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+PARENT_DIR="$(cd "$REPO_ROOT/.." && pwd)"
+GEN="$PARENT_DIR/k0nsult-tools/sbom.mjs"
+
+if [ ! -f "$GEN" ]; then
+  echo "pre-commit: SBOM generator not found at $GEN" >&2
+  echo "pre-commit: skipping SBOM regen -- clone 0n40i4/k0nsult-tools as a sibling of this repo to enable it." >&2
+  echo "pre-commit: before pushing, verify by hand: node <path-to>/k0nsult-tools/sbom.mjs --root . --verify" >&2
+  exit 0
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node not on PATH -- skipping SBOM regen." >&2
+  exit 0
+fi
+
+cd "$REPO_ROOT" || exit 0
+
+if node "$GEN" --root . --out sbom.json --verify >/tmp/k0nsult-sbom-precommit.$$ 2>&1; then
+  echo "pre-commit: sbom.json verified in sync (0 mismatches)." >&2
+  rm -f /tmp/k0nsult-sbom-precommit.$$
+  exit 0
+fi
+
+echo "pre-commit: sbom.json is stale against the working tree -- regenerating:" >&2
+cat /tmp/k0nsult-sbom-precommit.$$ >&2
+rm -f /tmp/k0nsult-sbom-precommit.$$
+
+node "$GEN" --root . --out sbom.json
+git add sbom.json
+echo "pre-commit: sbom.json regenerated and staged into this commit." >&2
+echo "pre-commit: NOTE -- publiccode.yml's x-k0nsult.manifest/sbom hashes are a separate, hand-maintained chain (gen-publiccode.mjs, not run here); update them yourself if this commit changes tracked content, following the repo's existing 'fix(publiccode): regenerate manifest+sbom hashes' commits." >&2
+exit 0

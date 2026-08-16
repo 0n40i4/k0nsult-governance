@@ -19,5 +19,10 @@ Answers needs #23 (accelerator template), #24 (stewardship toolkit), #25-28 (fou
 #32 (OSPO track), #15/#38-39 (catalogue). Proves a bootstrapped SME can steward reusable
 modules credibly without first founding a legal foundation.
 
+## Development
+CI (`.github/workflows/verify.yml`) fails the build if `sbom.json` cannot be exactly
+re-derived from this repo's tree. Run `git config core.hooksPath .githooks` once per
+clone to catch that locally, before the commit exists — see `.githooks/README.md`.
+
 ## License
 Apache-2.0 (patent grant, Section 3). See `LICENSE` and `NOTICE`.
