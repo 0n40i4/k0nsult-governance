@@ -2,10 +2,10 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "$profile": "cyclonedx-lite (podzbior: bez services/vulnerabilities/compositions)",
-  "serialNumber": "urn:uuid:6923977c-0c53-4d0f-82df-df4914458c51",
+  "serialNumber": "urn:uuid:dfc4feb1-4051-430b-97b0-fff02a79319b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-22T13:45:45.695Z",
+    "timestamp": "2026-08-16T00:14:02.548Z",
     "tools": [
       {
         "vendor": "K0NSULT",
@@ -45,7 +45,7 @@
       },
       {
         "name": "k0nsult:stats",
-        "value": "{\"total\":15,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":15,\"node_libraries\":0}"
+        "value": "{\"total\":17,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":17,\"node_libraries\":0}"
       }
     ]
   },
@@ -71,6 +71,70 @@
         {
           "name": "k0nsult:bytes",
           "value": "127"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:.githooks/pre-commit",
+      "name": "pre-commit",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "44c25326ce8d3f3d16a1aca8f1c399142244f4aa09daf2fcf4bcd76ef006d1c5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": ".githooks/pre-commit"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "2550"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:.githooks/README.md",
+      "name": "README.md",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "016ff0cf59bfb2ec56dc4946cc65067e09a65845a73117dbededbd7265d85659"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": ".githooks/README.md"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "1476"
         },
         {
           "name": "k0nsult:eol",
@@ -380,7 +444,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fac324a0b6b1f37ec2e0b96f11ff6775fc6fd153f8bcf0fb1779742b31edaff6"
+          "content": "cc5e110a8c9a1a3fa3125a50be4ebfd9b98f6b71e4d5a48f97fa4b006e22dace"
         }
       ],
       "properties": [
@@ -390,7 +454,7 @@
         },
         {
           "name": "k0nsult:bytes",
-          "value": "1171"
+          "value": "1442"
         },
         {
           "name": "k0nsult:eol",
