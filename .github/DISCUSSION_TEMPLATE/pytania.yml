@@ -1,0 +1,26 @@
+title: "[Pytanie] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Pytania / Questions** about the open commons, methods and evidence statuses.
+        Security problems do **not** belong here — use the private advisory form (`SECURITY.md`).
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want to know? Link the claim, file or page you are asking about.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What have you already checked?
+      description: Sources, commits or steps you looked at (optional).
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This is not a security vulnerability report and contains no personal data.
+          required: true
