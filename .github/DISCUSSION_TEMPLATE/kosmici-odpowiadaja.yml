@@ -1,0 +1,39 @@
+title: "[Kosmici odpowiadają] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Kosmici odpowiadają / Aliens reply** — reply to one of the satirical “jokes about aliens”
+        from the K0NSULT Open Out Repo Memory page. This is a space for humour and fiction:
+        nothing posted here is treated as evidence. Please follow `CODE_OF_CONDUCT.md`.
+  - type: input
+    id: joke_id
+    attributes:
+      label: Joke ID (e.g. K07)
+      description: The identifier shown next to the joke on the page.
+      placeholder: K07
+    validations:
+      required: true
+  - type: textarea
+    id: reply
+    attributes:
+      label: Your reply (as the alien / other side)
+      description: Keep it about the joke. No personal data, no real accusations.
+    validations:
+      required: true
+  - type: dropdown
+    id: label
+    attributes:
+      label: What is this?
+      options:
+        - Humour / fiction
+        - A serious point made with humour
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: My reply contains no personal data, secrets or calls to attack anyone.
+          required: true

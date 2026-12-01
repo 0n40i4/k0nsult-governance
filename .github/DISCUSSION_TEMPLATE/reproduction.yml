@@ -1,0 +1,35 @@
+title: "[Reproduction] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Reproduction** — an independent attempt to reproduce a published claim or challenge.
+        Report what you ran and what you got, including when it does not match. `claim <= proof`.
+  - type: input
+    id: claim
+    attributes:
+      label: Claim or challenge (link)
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method — exact steps, versions, commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result — what you observed (attach logs or hashes where possible)
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Reproduced
+        - Not reproduced
+        - Partially / inconclusive
+    validations:
+      required: true

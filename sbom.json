@@ -2,10 +2,10 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "$profile": "cyclonedx-lite (podzbior: bez services/vulnerabilities/compositions)",
-  "serialNumber": "urn:uuid:6923977c-0c53-4d0f-82df-df4914458c51",
+  "serialNumber": "urn:uuid:3a2f5966-0667-4fa2-ab25-4a09943b8685",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-22T13:45:45.695Z",
+    "timestamp": "2026-12-01T03:33:24.322Z",
     "tools": [
       {
         "vendor": "K0NSULT",
@@ -15,8 +15,8 @@
     ],
     "component": {
       "type": "application",
-      "bom-ref": "k0nsult-governance",
-      "name": "k0nsult-governance",
+      "bom-ref": "gov-ro",
+      "name": "gov-ro",
       "version": "1.0.0",
       "licenses": [
         {
@@ -29,7 +29,7 @@
     "properties": [
       {
         "name": "k0nsult:repo",
-        "value": "k0nsult-governance"
+        "value": "gov-ro"
       },
       {
         "name": "k0nsult:scope",
@@ -45,7 +45,7 @@
       },
       {
         "name": "k0nsult:stats",
-        "value": "{\"total\":15,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":15,\"node_libraries\":0}"
+        "value": "{\"total\":19,\"files_html\":0,\"data_json\":0,\"code_files\":0,\"other_files\":19,\"node_libraries\":0}"
       }
     ]
   },
@@ -71,6 +71,102 @@
         {
           "name": "k0nsult:bytes",
           "value": "127"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:.github/DISCUSSION_TEMPLATE/kosmici-odpowiadaja.yml",
+      "name": "kosmici-odpowiadaja.yml",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "530f0099332cf18ab6bacd08fe723f6fb31080df093798f41ca859402efd1811"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": ".github/DISCUSSION_TEMPLATE/kosmici-odpowiadaja.yml"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "1205"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:.github/DISCUSSION_TEMPLATE/pytania.yml",
+      "name": "pytania.yml",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91b2613043f0ab45773e073e3cb4c15cca69d6c3060aa7ab0a68ad01c41f6460"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": ".github/DISCUSSION_TEMPLATE/pytania.yml"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "839"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:.github/DISCUSSION_TEMPLATE/reproduction.yml",
+      "name": "reproduction.yml",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c14a26d473d2de2a1a56b7b455a74c85ca607aaa7d98d1e88e0c6eeb6097c979"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": ".github/DISCUSSION_TEMPLATE/reproduction.yml"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "920"
         },
         {
           "name": "k0nsult:eol",
@@ -135,6 +231,38 @@
         {
           "name": "k0nsult:bytes",
           "value": "2732"
+        },
+        {
+          "name": "k0nsult:eol",
+          "value": "lf-normalized"
+        },
+        {
+          "name": "k0nsult:surface",
+          "value": "open-source"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "surface:CODE_OF_CONDUCT.md",
+      "name": "CODE_OF_CONDUCT.md",
+      "group": "other",
+      "version": "1.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ac64a4d5e257cb7a7c2034a982f3acc998ba00e4715f539e1cdbeb6a06c93f6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "k0nsult:path",
+          "value": "CODE_OF_CONDUCT.md"
+        },
+        {
+          "name": "k0nsult:bytes",
+          "value": "1794"
         },
         {
           "name": "k0nsult:eol",
@@ -476,7 +604,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3c5784bad6fe73fc9acc38073cd80fd28498a0beaeb9d86992e0632b49c3df5c"
+          "content": "e42a9b0ac5df9b44c459278c2ff7b9fd1c3c9970fc905a134208f8684a636c0e"
         }
       ],
       "properties": [
@@ -486,7 +614,7 @@
         },
         {
           "name": "k0nsult:bytes",
-          "value": "624"
+          "value": "1772"
         },
         {
           "name": "k0nsult:eol",
